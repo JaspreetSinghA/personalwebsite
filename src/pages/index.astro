@@ -5,7 +5,10 @@ import PostList from "../components/PostList.astro";
 import { getPosts, getWriting } from "../lib/posts";
 import { profile, experience, projects, education, honors, leadership, skills, about, talks } from "../data/profile";
 
-const recent = (await getWriting()).slice(0, 3);
+const writing = await getWriting();
+// Notes come out several times a week, so they get their own short list instead of pushing longer posts off the page.
+const recent = writing.filter((p) => p.data.kind !== "note").slice(0, 3);
+const notes = writing.filter((p) => p.data.kind === "note").slice(0, 3);
 const published = new Set((await getPosts()).map((p) => p.id));
 ---
 
@@ -100,7 +103,15 @@ const published = new Set((await getPosts()).map((p) => p.id));
   </Section>
 
   <Section id="writing" title="Writing">
-    <PostList posts={recent} />
+    <PostList posts={recent} showKind />
+    {
+      notes.length > 0 && (
+        <>
+          <h3 class="mt-10 mb-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">Latest notes</h3>
+          <PostList posts={notes} />
+        </>
+      )
+    }
     <a href="/blog/" class="mt-6 inline-block text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">All posts →</a>
   </Section>
 

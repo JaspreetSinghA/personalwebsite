@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { formatDate } from "../lib/posts";
+import { formatDate, kindLabel } from "../lib/posts";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
+  /** Show a small "note" / "recap" label next to titles. Deep dives stay unlabeled. */
+  showKind?: boolean;
 }
-const { posts } = Astro.props;
+const { posts, showKind = false } = Astro.props;
 ---
 
 <ul class="-mx-3 flex flex-col">
@@ -19,7 +21,14 @@ const { posts } = Astro.props;
           <time datetime={post.data.date.toISOString()} class="shrink-0 font-mono text-xs text-zinc-500 tabular-nums sm:w-28 dark:text-zinc-400">
             {formatDate(post.data.date)}
           </time>
-          <span class="font-medium group-hover:underline group-hover:underline-offset-4">{post.data.title}</span>
+          <span>
+            <span class="font-medium group-hover:underline group-hover:underline-offset-4">{post.data.title}</span>
+            {showKind && post.data.kind !== "deep" && (
+              <span class="ml-2 rounded-full bg-zinc-100 px-2 py-0.5 align-middle font-mono text-[11px] text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+                {kindLabel(post.data.kind)}
+              </span>
+            )}
+          </span>
         </a>
       </li>
     ))

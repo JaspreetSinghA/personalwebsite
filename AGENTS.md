@@ -2,6 +2,22 @@
 
 This repo is Jaspreet Ahluwalia's personal site (Astro + Tailwind, deployed to GitHub Pages on every push to `main`). If you're asked to "write a blog post about this session/project", follow this guide. If you're working in another repo, clone `https://github.com/JaspreetSinghA/personalwebsite` and do it there.
 
+## Three kinds of post
+
+Set `kind` in the frontmatter. If you're not told which one, a post about a single session is a `note`.
+
+| kind | When | Length | Purpose |
+|---|---|---|---|
+| `note` | After most work sessions, 2–4 a week | A few paragraphs, ~150–400 words | One thing I learned, broke, or got wrong that session |
+| `recap` | Every 2–4 weeks per active project | ~400–700 words | What changed in the project, what I decided, what's next |
+| `deep` | A few times per project, when there's a real story | ~800–1500 words | The full write-up: problem, approach, results, lessons |
+
+- Not every session needs a note. Skip it if nothing specific came out of it. "Worked on the simulator" isn't a note. "The pack sagged more than my model predicted, and here's why" is.
+- A note is about **one** thing. If a session had two lessons, write the better one, or two notes.
+- Notes are raw material. A recap and a deep dive should link the notes they grew out of (`/blog/<slug>/`) instead of retelling them.
+- A recap is built around decisions, not a list of tasks. The automated activity posts already list what happened. Don't repeat them.
+- The blog shows filters at `/blog/notes/`, `/blog/recaps/`, and `/blog/deep-dives/`, so never use `notes`, `recaps`, `deep-dives`, or `activity` as a post slug.
+
 ## Where posts go
 
 This repo is public, so anything committed (including drafts, and every past version in git history) can be read by anyone. Drafts therefore never get committed:
@@ -18,7 +34,8 @@ Frontmatter (schema in `src/content.config.ts`, the build fails if it doesn't ma
 title: "Plain, specific title"
 description: "One sentence on what the reader learns. Used in link previews and RSS."
 date: 2026-10-20
-tags: ["embedded", "python"]
+tags: ["spartan-racing", "embedded"]
+kind: note # note | recap | deep (default: deep)
 draft: true
 ---
 ```
@@ -29,6 +46,8 @@ draft: true
 - Images or charts go in `public/blog/` and are referenced as `/blog/<file>`. Give every image real alt text. Prefer SVG or compressed PNG/JPG, and strip EXIF from photos.
 
 ## Title and hook
+
+This section is written for deep dives and recaps. For a **note**, use a lighter version: write 3–5 title options, pick the most specific one, and show Jaspreet your pick plus two alternatives. The title still has to be true, concrete, and name the actual lesson ("A 20 ms CAN timeout was hiding dropped frames", not "CAN debugging notes"). The first sentence is the thing that happened. No nut graf is needed beyond one line of context, since the post is short.
 
 The title and first two sentences decide whether anyone reads the rest. Spend real effort on them, but keep them plain and true.
 
@@ -79,6 +98,12 @@ Recruiters, engineers and admissions readers skim. Many read only the title and 
 
 ## What to write
 
+**For a note:** what you were doing, what surprised you or broke, what you found, and what you'll do next. A few short paragraphs. One number or code snippet is fine if it's the point. Skip headings. End with the takeaway in one sentence, not a summary.
+
+**For a recap:** where the project was 2–4 weeks ago, the two or three decisions that mattered since (linking the notes behind them), what's still unresolved, and what's next.
+
+**For a deep dive:**
+
 Write it like an engineer explaining the work to another engineer, not like a changelog:
 
 1. **The problem.** What wasn't working, or what question you were trying to answer.
@@ -86,7 +111,7 @@ Write it like an engineer explaining the work to another engineer, not like a ch
 3. **Results.** Real numbers, plots, or before/after only. Never invent or round up figures. If a number isn't in the code, data, or session, leave a `<!-- TODO: ... -->` instead.
 4. **What I learned.** Short and honest.
 
-Aim for 400–1000 words. Use code snippets only where they explain something.
+Use code snippets only where they explain something.
 
 ## Voice
 
@@ -109,7 +134,7 @@ npm run build     # runs astro check and fails on frontmatter errors
 node scripts/check-site-urls.mjs dist
 ```
 
-For a draft, stop here: leave it in `src/content/blog/drafts/` and tell Jaspreet where it is. Don't commit it.
+For a draft, stop here: leave it in `src/content/blog/drafts/` and tell Jaspreet where it is. Don't commit it. Notes can be published several at a time in one PR.
 
 For an approved post (moved out of drafts, `draft: false`), commit on a new branch and open a pull request. Don't push straight to `main`, because that publishes immediately. In the PR description, list anything you weren't sure about (numbers, permissions, wording).
 

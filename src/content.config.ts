@@ -10,6 +10,9 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // note: a few paragraphs after a work session. recap: a medium post every few weeks.
+    // deep: a full write-up. Posts without a kind are deep dives.
+    kind: z.enum(["note", "recap", "deep"]).default("deep"),
   }),
 });
 
