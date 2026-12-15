@@ -1,7 +1,7 @@
 ---
 title: "Don't wait on the hardware that just failed you"
 description: "Why our race car's SPI driver cleans up a timed-out transfer itself instead of calling ST's HAL_SPI_Abort, and the four things I had wrong about it."
-date: 2026-12-15
+date: 2026-12-01
 tags: ["spartan-racing", "embedded"]
 kind: note
 draft: false
