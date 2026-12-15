@@ -29,7 +29,7 @@ jobs:
       - name: Check canonical and social-card URLs resolve in dist/
         run: node scripts/check-site-urls.mjs dist
       # args are eval'd by the action, so regexes must be quoted.
-      # LinkedIn blocks bots (HTTP 999). Same-site absolute URLs are remapped to the build output.
+      # LinkedIn blocks bots (HTTP 999). Streamlit apps bounce cookieless clients through a login redirect (303). Same-site absolute URLs are remapped to the build output.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
@@ -40,6 +40,7 @@ jobs:
             --exclude '^https://(www\.)?linkedin\.com'
             --remap '^https://www\.jaspreetahluwalia\.com/ file://${{ github.workspace }}/dist/'
             --exclude '^https://gc\.zgo\.at'
+            --exclude '^https://[a-z0-9-]+\.streamlit\.app'
             dist
           fail: true
           jobSummary: true
