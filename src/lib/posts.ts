@@ -14,6 +14,17 @@ export async function getWriting() {
   return (await getPosts()).filter((p) => !isActivity(p));
 }
 
+export type Kind = CollectionEntry<"blog">["data"]["kind"];
+
+/** Labels and URLs for each kind of post, in the order the blog's filter shows them. */
+export const KINDS: { kind: Kind; label: string; path: string; description: string }[] = [
+  { kind: "deep", label: "Deep dives", path: "deep-dives", description: "Full write-ups of a project: the problem, what I tried, and what I learned." },
+  { kind: "recap", label: "Recaps", path: "recaps", description: "Every few weeks: what changed in a project, what I decided, and what's next." },
+  { kind: "note", label: "Notes", path: "notes", description: "Short notes after a work session: one thing I learned or got wrong." },
+];
+
+export const kindLabel = (kind: Kind) => ({ note: "note", recap: "recap", deep: "deep dive" })[kind];
+
 export async function getActivity() {
   return (await getPosts()).filter(isActivity);
 }
