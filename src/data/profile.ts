@@ -55,11 +55,16 @@ export const experience: Experience[] = [
     role: "Founder & Sole Developer",
     period: "Jan 2024 — Nov 2026",
     link: "https://github.com/JaspreetSinghA/biaslense",
-    writeup: "biaslens-llm-as-judge",
     points: [
       "Shipped a Python SDK on PyPI, a rate-limited FastAPI REST API, a Streamlit web app, and an MCP server.",
-      "Rebuilt the scorer as a structured LLM-as-judge that rates text 1–5 on 5 dimensions with a written rationale; validated it on a hand-labeled benchmark with a held-out test split.",
-      "Calibrated the original rule-based scorer on 276 human ratings of responses from 3 LLMs (6 raters) with Krippendorff's alpha; presented at the United Sikhs Summit 2025.",
+      {
+        text: "Rebuilt the scorer as a structured LLM-as-judge that rates text 1–5 on 5 dimensions with a written rationale; validated it on a hand-labeled benchmark with a held-out test split.",
+        post: "biaslens-llm-as-judge",
+      },
+      {
+        text: "Calibrated the original rule-based scorer on 276 human ratings of responses from 3 LLMs (6 raters) with Krippendorff's alpha; presented at the United Sikhs Summit 2025.",
+        post: "raters-agreed-on-different-questions",
+      },
     ],
   },
   {
