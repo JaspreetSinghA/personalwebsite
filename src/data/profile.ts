@@ -11,7 +11,7 @@ export const profile = {
   goatcounter: "jaspreeta",
   seeking: "Seeking Summer 2027 internships in embedded systems, hardware, and electrical engineering.",
   summary:
-    "I build embedded systems for an electric race car and tools that measure bias in AI. Currently writing the SPI driver for Spartan Racing's vehicle control unit, with the Ethernet driver up next. I also built BiasLens, an open-source LLM bias-detection toolkit.",
+    "I build embedded systems for an electric race car and tools that measure bias in AI. On Spartan Racing I own the firmware for the car's new low-voltage battery board and co-wrote the SPI driver for our vehicle control unit. I also built BiasLens, an open-source LLM bias-detection toolkit.",
 };
 
 export type Experience = {
@@ -34,10 +34,11 @@ export const experience: Experience[] = [
     period: "Sep 2026 — Present",
     writeup: "spartan-racing-bms-derating",
     points: [
-      "Co-developing an interrupt-driven SPI driver in C (STM32 HAL, RTOS) for the team's custom vehicle control unit (VCU).",
+      "Own the firmware for the car's new low-voltage battery board (STM32F105, C): charger and cell-monitor drivers, low-power sleep/wake, and CAN. Set up the clocks and pins from the schematic and caught a wake-interrupt pin conflict.",
+      "Co-developed an interrupt-driven SPI driver in C (STM32 HAL) for the team's custom vehicle control unit (VCU) on Roku LT OS (RTOS). Wrote bus lookup, capability reporting, shared bus state, and registration; owned the thread-side transfers (locking, timeouts).",
       "Built a two-node battery thermal model for power derating that cut peak-temperature prediction error 72% (3.76 °C → 1.05 °C) on unseen runs.",
-      "Traced misleading pack temperature readings to a sensor issue; presented it and the derating test plan at the team's Critical Design Review.",
-      "Built automated post-run telemetry checks for the team's data pipeline.",
+      "Traced misleading pack temperature readings to a sensor issue and wrote the derating test plan; presented both at the team's Critical Design Review.",
+      "Built post-run telemetry checks (under 1 s per log) that catch logging and sensor faults; merged into the team's pipeline.",
     ],
   },
   {
@@ -48,8 +49,9 @@ export const experience: Experience[] = [
     link: "https://github.com/JaspreetSinghA/biaslense",
     writeup: "biaslens-llm-as-judge",
     points: [
-      "Calibrated a bias scorer against 276 human ratings (6 raters, 3 LLMs), then rebuilt it as a structured LLM-as-judge validated on a held-out split.",
-      "Shipped it as a Python SDK on PyPI, a FastAPI REST API, a Streamlit app, and an MCP server.",
+      "Shipped a Python SDK on PyPI, a rate-limited FastAPI REST API, a Streamlit web app, and an MCP server.",
+      "Rebuilt the scorer as a structured LLM-as-judge that rates text 1–5 on 5 dimensions with a written rationale; validated it on a hand-labeled benchmark with a held-out test split.",
+      "Calibrated the original rule-based scorer on 276 human ratings of responses from 3 LLMs (6 raters) with Krippendorff's alpha; presented at the United Sikhs Summit 2025.",
     ],
   },
   {
@@ -102,7 +104,7 @@ export const education = [
     school: "San José State University",
     detail: "B.S. Electrical Engineering",
     period: "Expected May 2029",
-    note: "EE 30 Microcontrollers (C), Linear Algebra",
+    note: "EE 30 Microcontrollers (C), Linear Algebra & Diff. Equations",
   },
   {
     school: "Diablo Valley College",
@@ -130,21 +132,21 @@ export const leadership = [
     org: "Boy Scouts of America",
     role: "Eagle Scout · Senior Patrol Leader",
     period: "2022 — 2025",
-    text: "Led a 120-scout troop through 30+ outings, 10+ service projects, and three 8-day, 50-mile expeditions. Eagle project delivered ~1,400 books and ~1,300 school supplies (>$15,000) to Jaswant Singh Khalra Elementary.",
+    text: "Led a 120-scout troop through 30+ outings, 10+ service projects, and three 8-day, 50-mile backpacking expeditions (Yosemite, Grand Canyon). Eagle project delivered ~1,400 books and ~1,300 school supplies (>$15,000) to Jaswant Singh Khalra Elementary.",
   },
 ];
 
 export const skills: Record<string, string[]> = {
   Languages: ["Python", "C", "Java", "TypeScript"],
-  "Hardware & Embedded": ["STM32 HAL (ARM Cortex-M)", "Roku LT OS (RTOS)", "SPI", "BMS telemetry", "MoTeC i2 Pro"],
-  "ML & Data": ["LLM-as-judge", "Prompt engineering", "NLP", "scikit-learn", "pandas", "NumPy"],
-  Tools: ["FastAPI", "Streamlit", "OpenAI & Anthropic APIs", "MCP", "pytest", "Git"],
+  "Hardware & Embedded": ["STM32 HAL (ARM Cortex-M)", "STM32CubeMX", "Roku LT OS (RTOS)", "SPI", "CAN", "BMS telemetry", "MoTeC i2 Pro"],
+  "ML & Data": ["LLM-as-judge", "Prompt engineering", "NLP", "Inter-rater reliability", "scikit-learn", "pandas", "NumPy"],
+  Tools: ["FastAPI", "REST APIs", "Streamlit", "OpenAI & Anthropic APIs", "MCP", "pytest", "Git"],
 };
 
 export const about = [
   "I like figuring out why things work the way they do. On Spartan Racing I write drivers for our vehicle control unit and dig through battery data to check that our sensors measure what we think they do.",
   "BiasLens comes from the same instinct, pointed at a question close to home: how do language models describe Sikhs, and can you measure that honestly? It's taught me that a score is only useful if people agree with it.",
-  "Outside engineering I dance competitive bhangra with Bhangra Empire All-Stars, run cross country (18:25 5K), and swim.",
+  "Outside engineering I dance competitive bhangra with Bhangra Empire All-Stars (including a Warriors halftime show), run cross country (18:25 5K), and swim.",
 ];
 
 export const talks = [
