@@ -9,7 +9,9 @@ const writing = await getWriting();
 // Notes come out several times a week, so they get their own short list instead of pushing longer posts off the page.
 const recent = writing.filter((p) => p.data.kind !== "note").slice(0, 3);
 const notes = writing.filter((p) => p.data.kind === "note").slice(0, 3);
-const published = new Set((await getPosts()).map((p) => p.id));
+const posts = await getPosts();
+const published = new Set(posts.map((p) => p.id));
+const postKind = new Map(posts.map((p) => [p.id, p.data.kind]));
 ---
 
 <Base>
@@ -55,9 +57,21 @@ const published = new Set((await getPosts()).map((p) => p.id));
               </h3>
               <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{job.role}{job.location && ` · ${job.location}`}</p>
               <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                {job.points.map((p) => (
-                  <li class="relative pl-4 before:absolute before:top-[0.6em] before:left-0 before:size-1 before:rounded-full before:bg-zinc-300 dark:before:bg-zinc-700">{p}</li>
-                ))}
+                {job.points.map((p) => {
+                  const text = typeof p === "string" ? p : p.text;
+                  const post = typeof p === "string" ? undefined : p.post;
+                  return (
+                    <li class="relative pl-4 before:absolute before:top-[0.6em] before:left-0 before:size-1 before:rounded-full before:bg-zinc-300 dark:before:bg-zinc-700">
+                      {text}
+                      {post && published.has(post) && (
+                        <>
+                          {" "}
+                          <a href={`/blog/${post}/`} class="whitespace-nowrap font-medium text-emerald-700 dark:text-emerald-400 hover:underline hover:underline-offset-4">{postKind.get(post) === "note" ? "Note" : "Write-up"} →</a>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
               {job.writeup && published.has(job.writeup) && (
                 <a href={`/blog/${job.writeup}/`} class="mt-4 inline-block text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline hover:underline-offset-4">Read the case study →</a>
