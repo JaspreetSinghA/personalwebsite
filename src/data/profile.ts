@@ -20,7 +20,8 @@ export type Experience = {
   role: string;
   period: string;
   location?: string;
-  points: string[];
+  /** A bullet can name a blog post id; its link only shows once that post is published. */
+  points: (string | { text: string; post: string })[];
   link?: string;
   /** Blog post id of a case study; only linked once the post is published. */
   writeup?: string;
@@ -32,13 +33,20 @@ export const experience: Experience[] = [
     orgNote: "SJSU Formula SAE Electric",
     role: "Electronics & Software — BMS, VCU, Derating",
     period: "Sep 2026 — Present",
-    writeup: "spartan-racing-bms-derating",
     points: [
-      "Own the firmware for the car's new low-voltage battery board (STM32F105, C): charger and cell-monitor drivers, low-power sleep/wake, and CAN. Set up the clocks and pins from the schematic and caught a wake-interrupt pin conflict.",
-      "Co-developed an interrupt-driven SPI driver in C (STM32 HAL) for the team's custom vehicle control unit (VCU) on Roku LT OS (RTOS). Wrote bus lookup, capability reporting, shared bus state, and registration; owned the thread-side transfers (locking, timeouts).",
-      "Built a two-node battery thermal model for power derating that cut peak-temperature prediction error 72% (3.76 °C → 1.05 °C) on unseen runs.",
-      "Traced misleading pack temperature readings to a sensor issue and wrote the derating test plan; presented both at the team's Critical Design Review.",
-      "Built post-run telemetry checks (under 1 s per log) that catch logging and sensor faults; merged into the team's pipeline.",
+      "Own the firmware for the car's new low-voltage battery board (STM32F105, C): charger and cell-monitor drivers, sleep/wake, and CAN.",
+      {
+        text: "Co-wrote an interrupt-driven SPI driver in C for the team's vehicle control unit on Roku LT OS (an RTOS), and owned the thread-side transfers (locking, timeouts).",
+        post: "dont-wait-on-failed-hardware",
+      },
+      {
+        text: "Built a battery thermal model for power derating that cut peak-temperature prediction error 72% (3.76 °C → 1.05 °C) on unseen runs.",
+        post: "power-limit-simulator",
+      },
+      {
+        text: "Traced misleading pack temperature readings to a sensor issue and wrote the derating test plan; presented both at the team's Critical Design Review.",
+        post: "spartan-racing-bms-derating",
+      },
     ],
   },
   {
