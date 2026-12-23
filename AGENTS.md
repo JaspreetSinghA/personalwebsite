@@ -124,6 +124,7 @@ Use code snippets only where they explain something.
 
 - Never include secrets, API keys, tokens, internal URLs, phone numbers, or home address.
 - Spartan Racing (SJSU Formula SAE) and Rayfield Systems work is team/company work. Don't publish their code, schematics, data, or photos unless Jaspreet confirms he has permission. Keep the post in the local drafts folder and flag it. This also covers figures that would help a rival team (thermal margins, control strategy, limits, unpublished test results), and it applies to commit messages and PR descriptions too.
+  - **Spartan Racing driver posts are cleared, within limits.** The team's software lead has okayed posts about the drivers Jaspreet writes. Those posts can include design decisions and specifics about how each driver works. Write about each driver mostly in isolation. Don't describe exactly how it interacts with the rest of the car (which boards or subsystems depend on it, what data runs through it, how it fits into the car's control strategy), because that gives away too much. Each draft still needs Jaspreet's okay before it's published, and the limits on code, data, and rival-useful figures above still apply.
 - Don't paste large chunks of proprietary code. Link to public repos instead.
 
 ## Before you finish
