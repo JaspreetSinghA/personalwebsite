@@ -113,6 +113,8 @@ Write it like an engineer explaining the work to another engineer, not like a ch
 
 Use code snippets only where they explain something.
 
+**No walls of text (every kind).** People skim, and a dense post looks like work before anyone reads a word. Keep paragraphs to one to three sentences. Stay inside the word range for the kind of post. When a simple diagram or chart explains the idea faster than prose, add one: an SVG in `public/blog/` that matches the existing charts' font and grays, with real alt text. A note still has no headings, so short paragraphs and an image have to break it up. For comparison, `dont-wait-on-failed-hardware` (about 450 words in five- and six-sentence paragraphs) read as intimidating, and `eeprom-page-boundary` (about 370 words, short paragraphs, one diagram) is the target.
+
 ## Voice
 
 - First person, in Jaspreet's voice: short, plain, and casual.
