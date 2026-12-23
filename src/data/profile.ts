@@ -40,11 +40,11 @@ export const experience: Experience[] = [
         post: "dont-wait-on-failed-hardware",
       },
       {
-        text: "Built a battery thermal model for power derating that cut peak-temperature prediction error 72% (3.76 °C → 1.05 °C) on unseen runs.",
+        text: "Built a battery thermal model for power derating that cut peak-temperature prediction error 72% (3.76 °C → 1.05 °C) on unseen runs; presented it at the team's Critical Design Review and wrote the derating test plan.",
         post: "power-limit-simulator",
       },
       {
-        text: "Traced misleading pack temperature readings to a sensor issue and wrote the derating test plan; presented both at the team's Critical Design Review.",
+        text: "Built post-run telemetry checks (under 1 s per log) that catch logging and sensor faults; merged into the team's pipeline.",
         post: "spartan-racing-bms-derating",
       },
     ],
